@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+# Chaves privadas nunca devem ser versionadas (exceto as didaticas em exemplos/)
+*.pem
+!exemplos/*.pem

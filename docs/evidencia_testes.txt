@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/matheuslima/seguranca-grupo-matheus_e_luana
+collecting ... collected 10 items
+
+tests/test_seguranca.py::test_TI01_hash_correto PASSED                   [ 10%]
+tests/test_seguranca.py::test_TI02_hash_divergente_apos_modificacao PASSED [ 20%]
+tests/test_seguranca.py::test_TI03_chaves_pem_validas PASSED             [ 30%]
+tests/test_seguranca.py::test_TI04_assinar_e_verificar PASSED            [ 40%]
+tests/test_seguranca.py::test_TI05_arquivo_alterado_invalida PASSED      [ 50%]
+tests/test_seguranca.py::test_TI06_outra_chave_publica PASSED            [ 60%]
+tests/test_seguranca.py::test_assinatura_tamanho_errado PASSED           [ 70%]
+tests/test_seguranca.py::test_erros_arquivo_inexistente PASSED           [ 80%]
+tests/test_seguranca.py::test_chaves_trocadas_e_hash_invalido PASSED     [ 90%]
+tests/test_seguranca.py::test_assinatura_interoperavel_openssl PASSED    [100%]
+
+============================== 10 passed in 3.64s ==============================

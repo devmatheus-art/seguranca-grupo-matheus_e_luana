@@ -1,0 +1,19 @@
+== hash ==
+edcd19f2ecb91ce22c3fdb1198430f5212715f789e08660f4931b4b520e4e0fa
+== check ==
+HASH CONFERE
+codigo: 0
+Chave privada gerada: /tmp/tmp.DygyeVYD1t/priv.pem
+Chave publica gerada: /tmp/tmp.DygyeVYD1t/pub.pem
+Assinatura gerada: /tmp/tmp.DygyeVYD1t/doc.sig
+== verify (original) ==
+ASSINATURA VALIDA
+codigo: 0
+== check (adulterado) ==
+HASH DIVERGENTE
+  calculado:  3831b53b8f54c60687a22812af6ea26b5e87198ce049ef9a896def5bdc92ffec
+  referencia: edcd19f2ecb91ce22c3fdb1198430f5212715f789e08660f4931b4b520e4e0fa
+codigo: 1
+== verify (adulterado) ==
+ASSINATURA INVALIDA
+codigo: 1
