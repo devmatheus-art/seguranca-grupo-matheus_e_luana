@@ -4,7 +4,7 @@
 - Integrantes: Matheus Souza Lima e Luana Martins Aguiar
 - Turma: 5
 - Linguagem: Python 3
-- Repositório: *(URL a ser preenchida após a publicação no GitHub)* — versão entregue: tag `v1.0-entrega`
+- Repositório: https://github.com/devmatheus-art/seguranca-grupo-matheus_e_luana — versão entregue: tag `v1.0-entrega`
 
 ## 7.2 Descrição da Solução
 - Biblioteca: `cryptography` (Ed25519, PEM) e `hashlib` da biblioteca padrão (SHA-256); `pytest` nos testes.

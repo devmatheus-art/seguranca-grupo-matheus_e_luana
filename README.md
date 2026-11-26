@@ -8,7 +8,7 @@ Trabalho Prático — Etapa 1 (Segurança da Informação). SHA-256 + Ed25519 em
 
 ## Instalação
 ```bash
-git clone <URL-DO-REPOSITORIO>
+git clone https://github.com/devmatheus-art/seguranca-grupo-matheus_e_luana.git
 cd seguranca-grupo-matheus_e_luana
 python3 -m venv .venv && source .venv/bin/activate   # opcional
 pip install -r requirements.txt
