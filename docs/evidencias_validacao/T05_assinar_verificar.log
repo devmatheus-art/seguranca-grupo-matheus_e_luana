@@ -1,0 +1,16 @@
+$ python src/seguranca.py sign <tmp>/t/original.txt <tmp>/t/priv.pem <tmp>/t/alvo.sig
+Assinatura Ed25519 gerada: <tmp>/t/alvo.sig (64 bytes)
+[exit=0]
+
+$ wc -c < <tmp>/t/alvo.sig
+64
+[exit=0]
+
+$ python src/seguranca.py verify <tmp>/t/original.txt <tmp>/t/alvo_publica.pem <tmp>/t/alvo.sig
+ASSINATURA VÁLIDA
+[exit=0]
+
+$ openssl pkeyutl -verify -pubin -inkey <tmp>/t/alvo_publica.pem -rawin -in <tmp>/t/original.txt -sigfile <tmp>/t/alvo.sig
+Signature Verified Successfully
+[exit=0]
+

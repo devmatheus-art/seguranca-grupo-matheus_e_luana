@@ -1,0 +1,18 @@
+$ sha256sum <tmp>/t/original.txt
+95f95036cbd4ac7a8a685bee5fc184df44cc6197bcb654d2eeb9406c61494874  <tmp>/t/original.txt
+[exit=0]
+
+$ openssl dgst -sha256 <tmp>/t/original.txt
+SHA2-256(<tmp>/t/original.txt)= 95f95036cbd4ac7a8a685bee5fc184df44cc6197bcb654d2eeb9406c61494874
+[exit=0]
+
+$ python src/seguranca.py hash <tmp>/t/original.txt
+95f95036cbd4ac7a8a685bee5fc184df44cc6197bcb654d2eeb9406c61494874
+[exit=0]
+
+$ python src/seguranca.py check <tmp>/t/original.txt 95f95036cbd4ac7a8a685bee5fc184df44cc6197bcb654d2eeb9406c61494874
+Hash calculado : 95f95036cbd4ac7a8a685bee5fc184df44cc6197bcb654d2eeb9406c61494874
+Hash referência: 95f95036cbd4ac7a8a685bee5fc184df44cc6197bcb654d2eeb9406c61494874
+HASH CONFERE: o arquivo corresponde à referência.
+[exit=0]
+

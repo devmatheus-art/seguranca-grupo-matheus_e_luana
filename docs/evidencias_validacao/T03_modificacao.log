@@ -1,0 +1,20 @@
+$ python src/seguranca.py check <tmp>/t/modificado.txt 95f95036cbd4ac7a8a685bee5fc184df44cc6197bcb654d2eeb9406c61494874
+Hash calculado : 95f95036cbd4ac7a8a685bee5fc184df44cc6197bcb654d2eeb9406c61494874
+Hash referência: 95f95036cbd4ac7a8a685bee5fc184df44cc6197bcb654d2eeb9406c61494874
+HASH CONFERE: o arquivo corresponde à referência.
+[exit=0]
+
+$ sed -i 's/40 horas/41 horas/' <tmp>/t/modificado.txt; cmp -l <tmp>/t/original.txt <tmp>/t/modificado.txt
+165  60  61
+[exit=1]
+
+$ python src/seguranca.py hash <tmp>/t/modificado.txt
+692df91f81d82f078c869a413f3fb8a1603413fbf5e1f148710c444663ad92dd
+[exit=0]
+
+$ python src/seguranca.py check <tmp>/t/modificado.txt 95f95036cbd4ac7a8a685bee5fc184df44cc6197bcb654d2eeb9406c61494874
+Hash calculado : 692df91f81d82f078c869a413f3fb8a1603413fbf5e1f148710c444663ad92dd
+Hash referência: 95f95036cbd4ac7a8a685bee5fc184df44cc6197bcb654d2eeb9406c61494874
+HASH DIVERGENTE: o arquivo NÃO corresponde à referência.
+[exit=1]
+

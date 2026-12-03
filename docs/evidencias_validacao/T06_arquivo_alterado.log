@@ -1,0 +1,9 @@
+$ printf X | dd of=<tmp>/t/alterado.txt bs=1 seek=0 conv=notrunc status=none; cmp -l <tmp>/t/original.txt <tmp>/t/alterado.txt
+  1 111 130
+[exit=1]
+
+$ python src/seguranca.py verify <tmp>/t/alterado.txt <tmp>/t/alvo_publica.pem <tmp>/t/alvo.sig
+ASSINATURA INVÁLIDA
+Motivo: o arquivo foi alterado, a assinatura foi adulterada ou a chave pública não corresponde.
+[exit=1]
+

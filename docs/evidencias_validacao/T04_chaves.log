@@ -1,0 +1,53 @@
+$ python src/seguranca.py keygen <tmp>/t/priv.pem <tmp>/t/alvo_publica.pem
+Par de chaves Ed25519 gerado.
+Chave privada (PKCS#8): <tmp>/t/priv.pem
+Chave pública (SPKI)  : <tmp>/t/alvo_publica.pem
+[exit=0]
+
+$ head -1 <tmp>/t/priv.pem; tail -1 <tmp>/t/priv.pem
+-----BEGIN PRIVATE KEY-----
+-----END PRIVATE KEY-----
+[exit=0]
+
+$ cat <tmp>/t/alvo_publica.pem
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEA4yS2jErg3p9BFlnaAEf6U1N4bvgSBI+VKnJ3VBb5aj8=
+-----END PUBLIC KEY-----
+[exit=0]
+
+$ openssl pkey -in <tmp>/t/priv.pem -noout -text | head -1
+ED25519 Private-Key:
+[exit=0]
+
+$ openssl pkey -pubin -in <tmp>/t/alvo_publica.pem -noout -text
+ED25519 Public-Key:
+pub:
+    e3:24:b6:8c:4a:e0:de:9f:41:16:59:da:00:47:fa:
+    53:53:78:6e:f8:12:04:8f:95:2a:72:77:54:16:f9:
+    6a:3f
+[exit=0]
+
+$ openssl asn1parse -in <tmp>/t/priv.pem | sed 's/HEX DUMP\]:.*/HEX DUMP]:<chave privada omitida>/'
+    0:d=0  hl=2 l=  46 cons: SEQUENCE          
+    2:d=1  hl=2 l=   1 prim: INTEGER           :00
+    5:d=1  hl=2 l=   5 cons: SEQUENCE          
+    7:d=2  hl=2 l=   3 prim: OBJECT            :ED25519
+   12:d=1  hl=2 l=  34 prim: OCTET STRING      [HEX DUMP]:<chave privada omitida>
+[exit=0]
+
+$ openssl asn1parse -in <tmp>/t/alvo_publica.pem
+    0:d=0  hl=2 l=  42 cons: SEQUENCE          
+    2:d=1  hl=2 l=   5 cons: SEQUENCE          
+    4:d=2  hl=2 l=   3 prim: OBJECT            :ED25519
+    9:d=1  hl=2 l=  33 prim: BIT STRING        
+[exit=0]
+
+$ cmp <(openssl pkey -in <tmp>/t/priv.pem -pubout) <tmp>/t/alvo_publica.pem && echo 'publica corresponde a privada'
+publica corresponde a privada
+[exit=0]
+
+$ stat -c '%a %n' <tmp>/t/priv.pem <tmp>/t/alvo_publica.pem
+600 <tmp>/t/priv.pem
+644 <tmp>/t/alvo_publica.pem
+[exit=0]
+

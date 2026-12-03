@@ -1,0 +1,28 @@
+$ git clone -q https://github.com/devmatheus-art/seguranca-grupo-matheus_e_luana.git nossa
+[exit=0]
+
+$ git -C nossa -c advice.detachedHead=false checkout v1.0-entrega; git -C nossa rev-parse HEAD
+HEAD is now at 42c5e43 Preenche URL do repositorio no relatorio e README
+42c5e43daa0f48bf56ffb61b1b5d521793cc93ea
+[exit=0]
+
+$ python <tmp>/nossa/src/seguranca.py keygen <tmp>/t/nossa_priv.pem <tmp>/t/nossa_publica.pem
+Chave privada gerada: <tmp>/t/nossa_priv.pem
+Chave publica gerada: <tmp>/t/nossa_publica.pem
+[exit=0]
+
+$ python <tmp>/nossa/src/seguranca.py sign <tmp>/t/original.txt <tmp>/t/nossa_priv.pem <tmp>/t/nossa.sig
+Assinatura gerada: <tmp>/t/nossa.sig
+[exit=0]
+
+$ wc -c < <tmp>/t/nossa.sig; cat <tmp>/t/nossa_publica.pem
+64
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAUU4tDtLGN8Fa9dnUfW9QhECSWWmds8LGE7lEPJJnq1w=
+-----END PUBLIC KEY-----
+[exit=0]
+
+$ python src/seguranca.py verify <tmp>/t/original.txt <tmp>/t/nossa_publica.pem <tmp>/t/nossa.sig
+ASSINATURA VÁLIDA
+[exit=0]
+
