@@ -62,4 +62,4 @@ Todos os testes obrigatórios (T01 a T08) foram aprovados.
 
 ## 6. Comunicação ao grupo avaliado
 
-Issue: _inserir o link após a abertura_
+Issue:  https://github.com/Biancaprs/ferramenta_criptografia/issues/1
